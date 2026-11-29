@@ -273,10 +273,10 @@ Sticky concourse bar: yellow mark with ink ring, mini board naming the current s
 - **Text links** (hero links): condensed label with icon; 2px underline appears on hover.
 
 ### Route line
-An ordered list of six stops under each departure: an 8px track in the departure's line colour, 22px panel discs with a 5px ink ring, termini ringed in line colour with an outer 3px ink ring, last stop right-aligned. Vertical below 720px.
+An ordered list of six stops under each departure: an 8px track in the departure's line colour, 22px panel discs with a 5px ink ring, termini ringed in line colour with an outer 3px ink ring, last stop right-aligned. Vertical below 720px, as two parallel tracks of three stops.
 
 ### Network line
-On blue: a 44px disc bullet in the line colour holding the line's initial in display 800 deep blue, then an 8px track with 18px concourse stops ringed in deep blue. Labels alternate above and below the track. Current stops are yellow with a double ring and a small yellow "now" label. Vertical below 860px.
+On blue: a 44px disc bullet in the line colour holding the line's initial in display 800 deep blue, then an 8px track with 18px concourse stops ringed in deep blue. Labels alternate above and below the track. Current stops are yellow with a double ring and a small yellow "now" label. Vertical below 860px; below 720px the stops split into two parallel tracks (columns filled top to bottom).
 
 ### Timetable
 Rows of years board, role (title), operator (label) and note (body ink-2), divided by hairlines inside 2px ink top and bottom rules. The current service row is a yellow field with yellow tiles.

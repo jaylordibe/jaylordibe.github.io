@@ -1110,6 +1110,43 @@ p { margin: 0; text-wrap: pretty; }
     .service-info div { grid-template-columns: 1fr; gap: 2px; }
     .tickets a { grid-template-columns: auto minmax(0, 1fr) auto; }
     .ticket-handle { display: none; }
+
+    /* Routes and lines run as two parallel tracks so a phone reads them in
+       half the height. Columns fill top to bottom, keeping stop order; each
+       stop carries its own length of track, so every column is continuous. */
+    .stops {
+        display: block;
+        columns: 2;
+        column-gap: 16px;
+    }
+    /* A route always has six stops: three down each track. */
+    .route {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
+        column-gap: 16px;
+    }
+    .route::before,
+    .stops::before { display: none; }
+    .stops li { break-inside: avoid; }
+    .route li::before,
+    .stops li::before { z-index: 1; }
+    .route li::after,
+    .stops li::after {
+        content: "";
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 8px;
+    }
+    .route li::after { left: 7px; background: var(--line); }
+    .stops li::after { left: 9px; background: var(--c); }
+    .stops li,
+    .stops li:nth-child(odd),
+    .stops li:nth-child(even) { padding: 8px 0 8px 36px; }
+    .route li,
+    .route li:last-child { padding: 8px 0 8px 36px; }
+    .route li::before,
+    .route li:last-child::before { top: 6px; }
 }
 
 @media (max-width: 400px) {
