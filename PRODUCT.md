@@ -12,7 +12,7 @@ Static HTML/CSS/JS, no build step. Deployed by GitHub Pages from the `master` br
 
 ## Purpose
 
-The personal portfolio of Jay Lord Ibe, Lead Software Engineer. It exists to get Jay hired: full-time Lead/Staff engineering roles and contract or freelance engagements, weighted equally.
+The personal portfolio of Jay Lord Ibe, Lead Software Engineer. It exists to win Jay contract and project work alongside the current role; the hero strip and "Open to" say "Contract & project work".
 
 ## Users
 

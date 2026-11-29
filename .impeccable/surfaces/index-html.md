@@ -7,7 +7,7 @@ related_targets: []
 
 # Surface: portfolio home (index.html)
 
-Mode: Experience (the work leads). Audience: hiring managers, recruiters and contract clients, equal weight. Action: email / LinkedIn. Proof: 10+ years, three featured projects, a seven-company career timetable (from Jay's CV), the stack breadth (Java, PHP, Node.js, Python), with "now" marking what Jay uses at IBM today. No vanity stats, no invented employers. Build path: code-led (no image generation). User delegated the direction choice and asked that it not default to dark.
+Mode: Experience (the work leads). Audience: clients and companies hiring for contract or project work, and the recruiters who source it. Action: email / LinkedIn. Proof: 10+ years, three featured projects, a seven-company career timetable (from Jay's CV), the stack breadth (Java, PHP, Node.js, Python), with "now" marking what Jay uses at IBM today. No vanity stats, no invented employers. Build path: code-led (no image generation). User delegated the direction choice and asked that it not default to dark.
 
 ## Direction contract
 
