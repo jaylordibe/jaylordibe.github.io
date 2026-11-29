@@ -24,7 +24,7 @@ Success: the visitor understands within one viewport who Jay is and what level J
 ## Product truth
 
 - Name: Jay Lord Ibe. Title: Lead Software Engineer. 10+ years in software development.
-- Current focus: Node.js with NestJS and Express, and Next.js. Work spans backend (Java/Spring Boot, Play, Hibernate, PHP/Laravel, CodeIgniter, Node/Express/NestJS, Python), frontend (React, Vue, Angular, Next.js), data (MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis, Memcache), and DevOps/cloud (Linux server administration, AWS, Google Cloud, Azure, Docker, Jenkins, IaC, GitHub Actions, Bitbucket Pipelines, GitLab CI/CD, Travis CI). Also C/C++ and Bash.
+- Breadth, longest experience first: Java, PHP, Node.js and Python; no single stack is presented as the focus. "Now" tags in the stack mark what Jay uses at IBM today (Java, JavaScript, Node.js, Python, AWS, IaC). Work spans backend (Java/Spring Boot, Play, Hibernate, PHP/Laravel, CodeIgniter, Node/Express/NestJS, Python), frontend (React, Vue, Angular, Next.js), data (MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis, Memcache), and DevOps/cloud (Linux server administration, AWS, Google Cloud, Azure, Docker, Jenkins, IaC, GitHub Actions, Bitbucket Pipelines, GitLab CI/CD, Travis CI). Also C/C++ and Bash.
 - Featured work (no public links):
   - E-commerce platform: Laravel + Angular; integrations with multiple Order Management Systems, AI-powered recommendations, inventory management, real-time analytics, reporting.
   - Health tracker: Spring Boot + React; food nutrition APIs, health device sync, cloud storage, AI food and exercise suggestions.
