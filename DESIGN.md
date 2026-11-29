@@ -6,6 +6,7 @@ colors:
   panel: "#ffffff"
   ink: "#121212"
   ink-2: "#464a50"
+  foot-ink: "#b9b7af"
   rule: "#121212"
   hairline: "#d3d6d0"
   yellow: "#ffc917"
@@ -190,6 +191,7 @@ A cool light concourse, a black-tile board, and two signage fields (yellow, blue
 - **Panel White** (`panel`): fill of route stop discs.
 - **Ink** (`ink`, and `rule` at the same value): body text, 2px rules, ink buttons, footer field.
 - **Ink 2** (`ink-2`): secondary copy and column labels on the concourse.
+- **Foot Ink** (`foot-ink`): footer text on the ink field.
 - **Hairline** (`hairline`): 1px dividers between timetable rows and profile facts.
 - **Board** (`board`), **Tile Top** (`tile-top`), **Tile Bottom** (`tile-bottom`), **Tile Ink** (`tile-ink`): the split-flap material. The upper half of a tile is a touch lighter than the lower, and a 1px black hinge line splits them.
 
@@ -260,7 +262,7 @@ Signage geometry: rectangles with small, tight radii and perfect circles. Contro
 Mechanical, ordered, tactile. A row is a grid of `--n` equal tiles where `--n` equals the row's `data-length` (the script writes it inline; CSS values are pre-script defaults). Gaps are percent of the row (`flap-gap`), and the row is an inline-size container so glyph size and tile radius resolve in `cqi` against the row itself. Tiles are .7 aspect, upper half `tile-top`, lower half `tile-bottom`, 1px black hinge line. Small boards (mini, code, sector, years) wrap their row in `board` with 4 to 6px padding and 4 to 5px radius. Rows that stack in one board share one `data-length` so columns align. Before the script runs, a plain `flap-fallback` line shows the text as signage.
 
 ### Hero board
-Full-width hung board: board head in label-column (Departures, local time in yellow), an xl row of 12 and two rows of 22 (the second in yellow). Narrow board: rows of 8 and 13.
+Full-width hung board: board head in label-column (Departures, Manila time in yellow), an xl row of 12 and two rows of 22 (the second in yellow). Narrow board: rows of 8 and 13.
 
 ### Sign bar
 Sticky concourse bar: yellow mark with ink ring, mini board naming the current section (flips on scroll), condensed nav with a 2px underline that wipes in from the left on hover and for `aria-current`, and an ink Contact CTA. A 2px ink rule appears under the bar once the page scrolls.
@@ -286,7 +288,7 @@ Two-column list of rows bounded by 2px ink rules: icon, display name, handle (ye
 3px solid blue outline at 3px offset with 2px radius; yellow on blue and ink fields.
 
 ### Motion grammar
-- **Flip:** each tile steps forward through the character drum to its target (walks capped at 5 to 11 steps); a flip is 70 to 100ms, the upper leaf falling on an ease-in and the lower leaf landing with a slight overshoot. Tiles in a row stagger 34ms (60ms on code/sector boards, 28ms on the mini board); hero rows start 250ms after fonts load, 220ms apart.
+- **Flip:** each tile steps forward through the character drum to its target (walks capped at 5 to 11 steps); a flip is 70 to 100ms, the upper leaf falling on an ease-in and the lower leaf landing with a slight overshoot. Tiles in a row stagger 34ms (60ms on code/sector boards, 28ms on the mini board); hero rows start 250ms after fonts load, 220ms apart. Timetable year boards render settled and never flip, because dates are what a reader scans.
 - **Draw-in:** tracks scale from zero along their axis over 1.4s on `ease-out`; stops pop in 110ms apart, labels rise 8px and fade in. Triggered once on entering view.
 - **Portrait reveal:** clip-path wipes up over 1.3s on `ease-in-out`.
 - **Board recede:** where scroll-driven animation is supported, the board scales to .94 and dims as it leaves view.

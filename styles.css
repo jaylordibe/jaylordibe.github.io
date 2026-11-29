@@ -336,7 +336,7 @@ p { margin: 0; text-wrap: pretty; }
     transition: transform .35s var(--ease-out);
 }
 .sign-nav a:not(.sign-cta):hover::after,
-.sign-nav a[aria-current="true"]::after {
+.sign-nav a[aria-current="location"]::after {
     transform: scaleX(1);
     transform-origin: left;
 }
@@ -952,6 +952,7 @@ p { margin: 0; text-wrap: pretty; }
 .foot a {
     display: inline-flex;
     align-items: center;
+    min-height: 24px;
     gap: 8px;
     color: var(--yellow);
     text-decoration: none;

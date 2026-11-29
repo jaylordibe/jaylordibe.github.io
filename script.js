@@ -36,6 +36,7 @@ function showChar(tile, char) {
 // animation (background tab, screenshot tool) can never strand a tile mid-word.
 function flipOnce(tile, next, duration) {
     const { top, bottom, leafTop, leafBottom } = tile._faces;
+    const token = tile._token;
     const current = tile._char;
     top.textContent = next;
     bottom.textContent = current;
@@ -56,7 +57,9 @@ function flipOnce(tile, next, duration) {
 
     return new Promise((resolve) => {
         setTimeout(() => {
-            settleTile(tile, next);
+            // A row settle (or a newer run) owns the tile now; landing this
+            // flip would overwrite its final character.
+            if (tile._token === token) settleTile(tile, next);
             resolve();
         }, duration);
     });
@@ -169,6 +172,7 @@ fontsReady.then(() => {
 });
 
 // Departure codes and sectors flip in when their row arrives on screen.
+// Timetable years stay settled: they are what a reader scans for.
 const depObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -178,7 +182,7 @@ const depObserver = new IntersectionObserver((entries) => {
         depObserver.unobserve(entry.target);
     });
 }, { threshold: 0.35 });
-document.querySelectorAll('.dep, .station').forEach((row) => depObserver.observe(row));
+document.querySelectorAll('.dep').forEach((row) => depObserver.observe(row));
 
 // Routes, network lines and the portrait draw in once.
 const drawObserver = new IntersectionObserver((entries) => {
@@ -210,7 +214,7 @@ function updateStation() {
     currentStation = active;
     rows.get(mini).set(active.dataset.station, { stagger: 28 });
     navLinks.forEach((link) => {
-        if (link.getAttribute('href') === `#${active.id}`) link.setAttribute('aria-current', 'true');
+        if (link.getAttribute('href') === `#${active.id}`) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
     });
 }
@@ -227,9 +231,9 @@ const onScroll = () => sign.classList.toggle('is-scrolled', window.scrollY > 8);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Local time on the board.
+// Jay's time in Manila on the board, so a visitor can judge working-hour overlap.
 const clock = document.getElementById('clock');
-const timeFormat = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Manila' });
 const tick = () => { clock.textContent = timeFormat.format(new Date()); };
 tick();
 setInterval(tick, 15000);
