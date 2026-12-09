@@ -278,6 +278,9 @@ An ordered list of six stops under each departure: an 8px track in the departure
 ### Network line
 On blue: a 44px disc bullet in the line colour holding the line's initial in display 800 deep blue, then an 8px track with 18px concourse stops ringed in deep blue. Labels alternate above and below the track. Current stops are yellow with a double ring and a small yellow "now" label. Vertical below 860px; below 720px the stops split into two parallel tracks (columns filled top to bottom).
 
+### Repository rows
+Open-source projects as ruled rows: a three-letter code board (flips in like a departure code), the name in title type linked to the repository, a body description in ink-2, a condensed stack line and an arrow. The name's link stretches over the whole row; a companion link sits above it. Hairlines between rows inside 2px ink rules. On hover-capable devices the row floods ink like a ticket row: name and arrow yellow, description foot-ink, stack concourse. Folds like the departures: stack under the description at 1080px, one column with the arrow beside the code at 720px.
+
 ### Timetable
 Rows of years board, role (title), operator (label) and note (body ink-2), divided by hairlines inside 2px ink top and bottom rules. The current service row is a yellow field with yellow tiles.
 

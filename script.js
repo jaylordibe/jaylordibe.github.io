@@ -171,7 +171,7 @@ fontsReady.then(() => {
     });
 });
 
-// Departure codes and sectors flip in when their row arrives on screen.
+// Departure and repository codes and sectors flip in when their row arrives on screen.
 // Timetable years stay settled: they are what a reader scans for.
 const depObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -182,7 +182,7 @@ const depObserver = new IntersectionObserver((entries) => {
         depObserver.unobserve(entry.target);
     });
 }, { threshold: 0.35 });
-document.querySelectorAll('.dep').forEach((row) => depObserver.observe(row));
+document.querySelectorAll('.dep, .repo').forEach((row) => depObserver.observe(row));
 
 // Routes, network lines and the portrait draw in once.
 const drawObserver = new IntersectionObserver((entries) => {

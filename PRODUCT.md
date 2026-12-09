@@ -29,6 +29,7 @@ Success: the visitor understands within one viewport who Jay is and what level J
   - E-commerce platform: Laravel + Angular; integrations with multiple Order Management Systems, AI-powered recommendations, inventory management, real-time analytics, reporting.
   - Health tracker: Spring Boot + React; food nutrition APIs, health device sync, cloud storage, AI food and exercise suggestions.
   - Bank API modernization: legacy banking systems moved to Spring Boot microservices with REST APIs, service discovery, API gateway and secure authentication.
+- Open source (public, linked; curated, not every public repo): Himoa, NestJS API Starter, Laravel API Starter (with Laravel Resource Generator as its companion), Katap, Sulayi, Taymna, Pakita. backend-platform-infra stays off until it has CI and a working adapter. No star counts.
 - Contact: jaylordibe@gmail.com · linkedin.com/in/jaylordibe · github.com/jaylordibe · @jaylordibe (Twitter/X).
 - Assets: portrait photo `jay.jpeg` (1536×2048, source); the site ships the crop `jay-portrait.webp` (760×980).
 

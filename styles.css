@@ -257,6 +257,7 @@ p { margin: 0; text-wrap: pretty; }
    fades to a hairline; the big hero tiles keep the real gap. */
 .flap-mini .tile::after,
 .dep-code .tile::after,
+.repo-code .tile::after,
 .dep-sector .tile::after,
 .station-years .tile::after {
     background: rgba(0, 0, 0, .35);
@@ -537,6 +538,7 @@ p { margin: 0; text-wrap: pretty; }
     border-radius: 5px;
 }
 .dep-code .flap-fallback,
+.repo-code .flap-fallback,
 .dep-sector .flap-fallback { color: var(--tile-ink); font-size: 18px; letter-spacing: .1em; }
 
 .dep-main h3 {
@@ -663,6 +665,103 @@ p { margin: 0; text-wrap: pretty; }
 /* The current service runs on a yellow field, like the next departure on a real board. */
 .station.is-now { background: var(--yellow); }
 .station.is-now .station-note { color: var(--yellow-ink-2); }
+
+/* ==========================================================================
+   Open source: ruled rows, each one a ticket to the repository
+   ========================================================================== */
+
+.platforms {
+    padding: 0 0 clamp(80px, 11vw, 160px);
+}
+
+.repo-labels,
+.repo {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 15rem) 28px;
+    column-gap: clamp(16px, 3vw, 40px);
+}
+.repo-labels {
+    padding: 0 14px 12px;
+    font: 600 .85rem/1 var(--cond);
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--ink-2);
+}
+
+.repos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 2px solid var(--rule);
+}
+.repo {
+    position: relative;
+    align-items: start;
+    padding: 24px 14px;
+    border-top: 1px solid var(--hairline);
+    transition: background-color .25s var(--ease-out);
+}
+.repo:first-child { border-top: 2px solid var(--rule); }
+
+.repo-code {
+    --n: 3;
+    padding: 5px;
+    background: var(--board);
+    border-radius: 5px;
+}
+
+.repo h3 {
+    font: 800 clamp(1.5rem, 2.3vw, 2rem)/1 var(--display);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.repo-link { text-decoration: none; }
+/* The name is the link; its hit area stretches over the whole row. */
+.repo-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.repo-link:focus-visible { outline: none; }
+.repo-link:focus-visible::after {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+    border-radius: 2px;
+}
+.repo-main p { max-width: 58ch; color: var(--ink-2); transition: color .25s; }
+.repo-main .repo-extra { margin-top: 10px; font-size: 1rem; }
+/* The companion link sits above the row's stretched link. */
+.repo-extra a {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.repo-via {
+    padding-top: .4em;
+    font: 600 1.05rem/1.35 var(--cond);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    transition: color .25s;
+}
+.repo-arrow {
+    width: 24px;
+    height: 24px;
+    margin-top: .4em;
+    transition: transform .35s var(--ease-out), color .25s;
+}
+
+/* Hover floods the row ink, like a ticket row. Only on devices that hover,
+   so a tap on a phone does not leave a row stuck dark. */
+@media (hover: hover) {
+    .repo:hover { background: var(--ink); color: var(--yellow); }
+    .repo:hover .repo-main p { color: var(--foot-ink); }
+    .repo:hover .repo-via { color: var(--concourse); }
+    .repo:hover .repo-arrow { transform: translateX(4px); }
+}
 
 /* ==========================================================================
    The network (skills), flooded platform blue
@@ -1028,6 +1127,14 @@ p { margin: 0; text-wrap: pretty; }
     .dep-sector { grid-column: 2; width: 172px; }
     .line { grid-template-columns: 12rem minmax(0, 1fr); }
 
+    .repo-labels { display: none; }
+    .repo {
+        grid-template-columns: 120px minmax(0, 1fr) 28px;
+        row-gap: 12px;
+    }
+    .repo-via { grid-column: 2; grid-row: 2; padding-top: 0; }
+    .repo-arrow { grid-column: 3; grid-row: 1; }
+
     .tt-labels { display: none; }
     .station {
         grid-template-columns: 168px minmax(0, 1fr);
@@ -1082,6 +1189,12 @@ p { margin: 0; text-wrap: pretty; }
     .station-co, .station-note { grid-column: 1; }
     .sign-nav a:not(.sign-cta) { display: none; }
     .flap-mini { width: 200px; }
+
+    .repo { grid-template-columns: minmax(0, 1fr) 28px; }
+    .repo-code { width: 120px; }
+    .repo-main { grid-column: 1 / -1; grid-row: 2; }
+    .repo-via { grid-column: 1 / -1; grid-row: 3; }
+    .repo-arrow { grid-column: 2; grid-row: 1; margin-top: 8px; }
 
     .dep { grid-template-columns: 1fr; }
     .dep-code { width: 120px; }

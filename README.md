@@ -2,7 +2,7 @@
 
 The personal site of Jay Lord Ibe, Lead Software Engineer. Live at <https://jaylordibe.github.io>.
 
-The page is built as a station departures board. The hero is a working split-flap board that flips into place. Each featured project is a "departure", with its architecture drawn as a transit route. The skill set is a network of five lines: Languages, Backend, Frontend, Data, and Cloud & DevOps.
+The page is built as a station departures board. The hero is a working split-flap board that flips into place. Each featured project is a "departure", with its architecture drawn as a transit route. Public open-source projects are ruled rows, each a link to its repository. The skill set is a network of five lines: Languages, Backend, Frontend, Data, and Cloud & DevOps.
 
 ## Stack
 
@@ -31,4 +31,5 @@ GitHub Pages serves the `master` branch, so pushing to it publishes the site.
 
 - **Board text:** set the `data-flap` attributes in the hero. Characters must be in the `CHARS` set in `script.js`. Each row pads to its `data-length`.
 - **Projects:** each `<article class="dep">` has a code, description, stack and sector, plus an `<ol class="route">` with up to six stops.
+- **Open source:** each `<li class="repo">` has a three-letter code, a name linked to the repository, a description and a stack line. List only public repositories with a description, a license, tests and CI.
 - **Skills:** each `.line` in the network section is a list of stops.
